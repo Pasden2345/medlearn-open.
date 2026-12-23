@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="MedLearn Open is a community-built medical education starter for revision and self-testing.">
+  <title>MedLearn Open</title>
+  <style>
+    :root{--ink:#172b29;--muted:#61736f;--green:#176b58;--mint:#e8f4ef;--paper:#f6f8f6;--line:#dce6e1;--white:#fff;--gold:#f2c66d;--red:#a63c3c}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:#123b35;color:white;padding:24px max(20px,calc((100% - 1040px)/2));}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:1.25rem;letter-spacing:.2px}.brand span{color:#a9dfc7}
+    .tag{font-size:.85rem;color:#d6e9e1}
+    main{max-width:1040px;margin:24px auto;padding:0 18px 48px}
+    .hero{background:linear-gradient(120deg,#e4f2eb,#f5f8f5);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:20px}
+    h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:0 0 10px}
+    h2{font-size:1.25rem;margin:0 0 12px}
+    p{margin:8px 0;color:var(--muted)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+    button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:white;font-weight:650}
+    button.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+    button.active{background:#123b35;color:white}
+    button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 12px #153b3510}
+    .stat{font-size:1.8rem;font-weight:800;color:var(--green)}
+    .pill{display:inline-block;border-radius:999px;padding:4px 10px;background:var(--mint);color:var(--green);font-size:.78rem;font-weight:700}
+    .section{display:none}.section.show{display:block}
+    .flashcard{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:14px 0}
+    .flashcard .answer{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--green)}
+    .flashcard.revealed .answer{display:block}
+    .question{font-weight:700;font-size:1.08rem;margin:10px 0}
+    .options{display:grid;gap:9px;margin:14px 0}
+    .options button{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left}
+    .options button.correct{border-color:#27835f;background:#e9f6ef}
+    .options button.wrong{border-color:#b64b4b;background:#fff0f0}
+    .feedback{min-height:28px;font-weight:650}
+    input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin:8px 0 14px}
+    .term{padding:14px 0;border-bottom:1px solid var(--line)}.term strong{display:block;color:var(--green)}
+    footer{max-width:1040px;margin:auto;padding:0 18px 32px;color:var(--muted);font-size:.85rem}
+    .notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:14px;padding:13px;color:#654d1c;margin-top:16px}
+    @media(min-width:700px){.hero{padding:34px}.content-split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}}
+  </style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">MedLearn <span>Open</span></div><div class="tag">Learn together. Understand deeply.</div></div><span class="pill">Community edition · v0.1</span></div></header>
+<main>
+  <section class="hero">
+    <h1>Make your next study session count.</h1>
+    <p>A small, open learning workspace for medical students. Review core concepts, test your understanding and build a consistent study habit.</p>
+    <span class="pill">Starter release · Educational use</span>
+  </section>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="active" data-tab="home">Overview</button>
+    <button class="secondary" data-tab="cards">Flashcards</button>
+    <button class="secondary" data-tab="quiz">Quick quiz</button>
+    <button class="secondary" data-tab="glossary">Glossary</button>
+  </nav>
+
+  <section id="home" class="section show">
+    <div class="grid">
+      <article class="card"><div class="stat">3</div><strong>Starter flashcards</strong><p>Recall foundational physiology concepts.</p></article>
+      <article class="card"><div class="stat">3</div><strong>Practice questions</strong><p>Check your understanding with instant feedback.</p></article>
+      <article class="card"><div class="stat">3</div><strong>Key terms</strong><p>Review concise introductory definitions.</p></article>
+    </div>
+    <div class="content-split" style="margin-top:16px">
+      <article class="card"><h2>Suggested study routine</h2><ol><li>Read a concept from your course text.</li><li>Use flashcards to practise active recall.</li><li>Attempt the quiz without looking at notes.</li><li>Check any uncertain answer against a trusted textbook.</li></ol></article>
+      <article class="card"><h2>Learning principles</h2><p><strong>Active recall:</strong> retrieve information from memory rather than only rereading.</p><p><strong>Spaced practice:</strong> revisit material over multiple sessions.</p><p><strong>Understand first:</strong> connect mechanisms to clinical context.</p></article>
+    </div>
+    <div class="notice"><strong>Educational notice:</strong> This project is for learning and revision, not diagnosis or treatment. Content is a starter set and must be reviewed by qualified subject-matter contributors before being relied on.</div>
+  </section>
+
+  <section id="cards" class="section">
+    <article class="card">
+      <span class="pill" id="card-count">Card 1 of 3</span>
+      <div class="flashcard" id="flashcard">
+        <div><p>QUESTION</p><h2 id="card-front">What is homeostasis?</h2></div>
+        <div class="answer" id="card-back">The maintenance of a relatively stable internal environment despite changes inside or outside the body.</div>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap"><button id="reveal">Reveal answer</button><button class="secondary" id="next-card">Next card →</button></div>
+    </article>
+  </section>
+
+  <section id="quiz" class="section">
+    <article class="card">
+      <span class="pill" id="quiz-count">Question 1 of 3</span>
+      <div class="question" id="question">Which type of feedback generally counteracts a change from a physiological set point?</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="secondary" id="next-question">Next question →</button>
+      <p id="score"></p>
+    </article>
+  </section>
+
+  <section id="glossary" class="section">
+    <article class="card">
+      <h2>Foundational glossary</h2>
+      <input id="search" type="search" placeholder="Search terms…" aria-label="Search glossary terms">
+      <div id="terms"></div>
+    </article>
+  </section>
+</main>
+<footer>MedLearn Open is a community project. Verify educational content against current, authoritative learning resources. <span id="year"></span></footer>
+<script>
+const flashcards=[
+ {front:"What is homeostasis?",back:"The maintenance of a relatively stable internal environment despite changes inside or outside the body."},
+ {front:"What is negative feedback?",back:"A control mechanism in which a change triggers responses that oppose the initial change, helping move a variable toward its regulated range."},
+ {front:"What is an extracellular fluid?",back:"Fluid located outside cells. It includes fluid in the interstitial spaces and blood plasma."}
+];
+let cardIndex=0;
+const flashcard=document.querySelector("#flashcard");
+function showCard(){document.querySelector("#card-front").textContent=flashcards[cardIndex].front;document.querySelector("#card-back").textContent=flashcards[cardIndex].back;document.querySelector("#card-count").textContent=`Card ${cardIndex+1} of ${flashcards.length}`;flashcard.classList.remove("revealed");document.querySelector("#reveal").textContent="Reveal answer"}
+document.querySelector("#reveal").addEventListener("click",()=>{flashcard.classList.toggle("revealed");document.querySelector("#reveal").textContent=flashcard.classList.contains("revealed")?"Hide answer":"Reveal answer"});
+document.querySelector("#next-card").addEventListener("click",()=>{cardIndex=(cardIndex+1)%flashcards.length;showCard()});
+
+const questions=[
+ {q:"Which type of feedback generally counteracts a change from a physiological set point?",a:["Positive feedback","Negative feedback","Feedforward only","No feedback"],correct:1,why:"Negative feedback opposes the initial change and helps stabilise a regulated variable."},
+ {q:"Which compartment contains fluid within the blood vessels?",a:["Intracellular fluid","Interstitial fluid","Plasma","Transcellular fluid only"],correct:2,why:"Plasma is the fluid component of blood within the vascular system."},
+ {q:"The basic structural and functional unit of the human body is the:",a:["Organ","Cell","Tissue","Organ system"],correct:1,why:"Cells are the basic structural and functional units of the body."}
+];
+let qIndex=0,score=0,answered=false;
+function renderQuestion(){const q=questions[qIndex];document.querySelector("#quiz-count").textContent=`Question ${qIndex+1} of ${questions.length}`;document.querySelector("#question").textContent=q.q;document.querySelector("#feedback").textContent="";document.querySelector("#score").textContent=`Score: ${score}/${questions.length}`;answered=false;const box=document.querySelector("#options");box.innerHTML="";q.a.forEach((choice,i)=>{const b=document.createElement("button");b.textContent=choice;b.addEventListener("click",()=>{if(answered)return;answered=true;if(i===q.correct){score++;b.classList.add("correct");document.querySelector("#feedback").textContent="Correct. "+q.why}else{b.classList.add("wrong");box.children[q.correct].classList.add("correct");document.querySelector("#feedback").textContent="Not quite. "+q.why}document.querySelector("#score").textContent=`Score: ${score}/${questions.length}`});box.appendChild(b)})}
+document.querySelector("#next-question").addEventListener("click",()=>{qIndex++;if(qIndex>=questions.length){document.querySelector("#question").textContent=`Quiz complete. Final score: ${score}/${questions.length}.`;document.querySelector("#options").innerHTML="";document.querySelector("#feedback").textContent="Refresh the page to try again.";document.querySelector("#quiz-count").textContent="Completed";document.querySelector("#next-question").disabled=true}else renderQuestion()});
+const terms=[["Homeostasis","Regulation of the internal environment within limits compatible with normal function."],["Negative feedback","A response that reduces or opposes the initial deviation in a regulated variable."],["Extracellular fluid","The body fluid outside cells, including plasma and interstitial fluid."]];
+function renderTerms(filter=""){const target=document.querySelector("#terms");target.innerHTML="";terms.filter(([term,def])=>(term+" "+def).toLowerCase().includes(filter.toLowerCase())).forEach(([term,def])=>{const div=document.createElement("div");div.className="term";const strong=document.createElement("strong");strong.textContent=term;const p=document.createElement("p");p.textContent=def;div.append(strong,p);target.append(div)});if(!target.children.length)target.textContent="No matching terms."}
+document.querySelector("#search").addEventListener("input",e=>renderTerms(e.target.value));
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.remove("active");b.classList.add("secondary")});document.querySelector("#"+btn.dataset.tab).classList.add("show");btn.classList.add("active");btn.classList.remove("secondary")}));
+document.querySelector("#year").textContent=new Date().getFullYear();showCard();renderQuestion();renderTerms();
+</script>
+</body>
+</html>
